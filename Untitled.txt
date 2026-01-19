@@ -1,0 +1,256 @@
+
+==========================================================
+
+python --version
+//Check Python is installed
+python
+//Run Python interactively (REPL)
+
+exit()
+File "C:\git\pdf-chatbot\app.py", line 7, in <module>
+    from langchain.llms import OpenAI
+ModuleNotFoundError: No module named 'langchain.llms'
+
+python3 -m pip install -U langchain langchain-openai
+
+
+pip install --upgrade langchain langchain-community langchain-openai
+pip install langchain-openai
+
+ pip list | findstr langchain
+langchain                 1.2.0
+langchain-classic         1.0.0
+langchain-community       0.4.1
+langchain-core            1.2.5
+langchain-openai          1.1.6
+langchain-text-splitters  1.1.0
+
+Python is a high-level, general-purpose programming language known for its simple, readable syntax and wide use in many domains.
+​
+
+Python is an interpreted, high-level, dynamically typed programming language created by Guido van Rossum and first released in 1991.
+​
+
+It emphasizes readability with clean, English-like syntax and significant indentation, making it very beginner-friendly.
+​
+
+Python supports multiple paradigms (procedural, object-oriented, functional), so it fits many programming styles and problem types.
+​
+
+It is used for web development, data science, AI/ML, automation/scripting, scientific computing, and more.
+​
+
+Python has a huge ecosystem of libraries and frameworks (like Django, Flask, NumPy, Pandas), plus strong community support and documentation.
+
+--------------------------------------------------------------------------------------
+
+LangChain is an open-source framework that helps developers build applications powered by large language models (LLMs), such as chatbots, RAG systems, and assistants. It focuses on orchestrating LLM calls, tools, and data sources into controllable workflows.
+​
+
+Core idea
+LangChain provides a standard way to connect LLMs (e.g., GPT-4) with external data sources (files, databases, web APIs) and tools.
+​
+
+It “chains” multiple steps (prompting, retrieval, calling tools, post-processing) into a single pipeline instead of one-off API calls.
+​
+
+Main components
+Chains: sequences of steps (LLM calls, data retrieval, transformations) wired together.
+​
+
+Integrations: adapters for vector stores, databases, model providers, and other services used in LLM apps.
+​
+
+Typical use cases
+Retrieval-augmented generation (chat over documents, knowledge-base Q&A).
+​
+
+Multi-step assistants/agents that can call tools (search, code execution, APIs) to answer complex queries
+-----------------------------------------------------------------------------------------------
+
+OpenAI is an artificial intelligence research and product company that builds advanced AI models and tools for developers and end users. It is best known for models like GPT (text), DALL·E (images), and Sora (video).
+
+OpenAI is an AI research and deployment company whose mission is to ensure that artificial general intelligence (AGI) benefits all of humanity.
+​
+
+It was founded in 2015 by a group including Sam Altman and Elon Musk, initially as a non-profit research lab focused on safe AI.
+​
+
+OpenAI develops and provides access to powerful models such as the GPT family for text, DALL·E for images, and other generative AI systems via APIs.
+​
+
+Developers can integrate these models into apps for chatbots, code assistants, content generation, analytics, and many other AI-powered features.
+​
+
+The organization emphasizes safety, ethics, and responsible deployment of AI, aiming to reduce risks while making AI capabilities widely useful
+
+-------------------------------------------------------------------------------------------------------------
+
+Streamlit is an open-source Python library that turns simple Python scripts into interactive web apps.
+​
+
+It is designed mainly for data apps, dashboards, and ML/analytics prototypes without needing HTML, CSS, or JavaScript.
+​
+
+It provides ready-made UI widgets (buttons, sliders, file upload, charts, tables) that you use directly from Python.
+​
+
+You run apps with a command like streamlit run app.py, which starts a local web server and opens the app in the browser.
+​
+
+It allows very fast iteration and easy sharing of data apps, including hosting via Streamlit Community Cloud and other deployment options.
+----------------------------------------------------------------------------------------
+
+faiss-cpu is the CPU-only Python package of FAISS (Facebook AI Similarity Search), a library from Meta for fast similarity search and clustering over dense vectors.
+​
+
+What FAISS Is
+FAISS provides algorithms to index and search large collections of high‑dimensional vectors (embeddings), e.g., from text, images, or audio.
+​
+
+It is used to quickly find “nearest neighbors” (most similar items) in very large datasets, including ones that may not fit entirely in RAM.
+​
+
+What faiss-cpu Specifically Means
+faiss-cpu is the distribution of FAISS compiled to run only on CPU, without GPU/CUDA acceleration.
+​
+
+It exposes the same core APIs for building indexes, adding vectors, and performing similarity search, but all computations are executed on the processor rather than a graphics card.
+​
+
+Typical Use Cases
+Implementing vector search for RAG / LLM apps (storing and querying text embeddings).
+​
+
+Clustering high‑dimensional feature vectors (e.g., for recommendations, deduplication, or ANN search experiments) on machines without GPUs.
+​
+
+How You Usually Install It
+With conda (common in Python/ML stacks):
+
+conda install -c pytorch faiss-cpu
+​
+
+With pip wheels:
+
+pip install faiss-cpu (from the community wheel project).
+​
+
+If you tell how you plan to use it (RAG, semantic search, recommendations, etc.), a minimal code snippet for your scenario can be outlined.
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+Tiktoken is a fast, open‑source tokenizer library created by OpenAI for working with its language models. It is used to convert text to tokens (numbers) and back, matching how the models actually see text.
+​
+
+Short explanation
+Tiktoken is a high‑performance tokenization library that implements byte pair encoding (BPE) for OpenAI models.
+​
+
+It takes input text and splits it into tokens (integer IDs) in exactly the same way the models do, so local token counts match API billing and context limits.
+​
+
+Developers use it to estimate and control token usage, helping manage costs and avoid exceeding context window limits in production LLM apps.
+​
+
+It is usually used from Python, via simple calls like encoding.encode(text) and encoding.decode(tokens).
+​
+
+Under the hood it uses optimized C/Rust components to be very fast, making it suitable for large‑scale or real‑time AI workloads.
+
+------------------------------------------------------------------------------------------------------------------------------
+
+PyPDF2 is a Python library for reading and manipulating PDF files. It focuses on splitting, merging, transforming, and extracting information from PDFs.
+
+PyPDF2 is a pure‑Python PDF library for working with existing PDF files (no external dependencies needed in most cases).
+
+It can read PDFs and let you iterate over pages, so you can inspect or process documents programmatically.
+
+It supports common operations like merging multiple PDFs, splitting a PDF into pages, rotating pages, and cropping pages.
+
+It can extract text and metadata (author, title, creation date, etc.) from many standard, text‑based PDFs.
+
+It also provides features like adding passwords (encryption), removing passwords (decryption), and adding simple modifications such as watermarks or annotations.
+
+----------------------------------------------------------------------------------------------
+
+python-dotenv is a small Python library that helps you manage configuration and secrets (like API keys) using a .env file instead of hardcoding them in your code.
+​
+
+It reads key–value pairs from a .env file and loads them as environment variables into your Python process.
+​
+
+This keeps sensitive data (API keys, DB passwords, tokens) out of source code and out of Git, improving security.
+​
+
+It makes configuration centralized and easy to change for different environments (development, test, production) without editing code.
+​
+
+You typically use it with from dotenv import load_dotenv and load_dotenv(), then read values via os.getenv("NAME").
+​
+
+It follows 12‑factor app principles and works across platforms, making Python apps more portable and maintainable.
+
+
+
+----------------------------------------------------------------------------------------------------------
+
+
+python3 -m venv venv 
+
+is a shell command that creates a new isolated Python environment (a “virtualenv”) in a folder named venv.
+
+python3 runs the Python 3 interpreter on your system.
+
+-m venv tells Python to run its built‑in venv module, which knows how to create virtual environments.
+
+The last venv is just the directory name; this folder will be created and will contain its own Python and pip.
+
+Packages installed with pip while this environment is active stay inside venv, so they do not affect global Python or other projects.
+
+Typical next step (Linux/macOS): source venv/bin/activate, or on Windows: venv\Scripts\activate, to start using that environment.
+
+Tool access is temporarily unavailable, so external citations cannot be provided even though they are required.
+
+-----------------------------------------------------------
+source venv/bin/activate   # Windows: venv\Scripts\activate
+
+
+That line is the command to activate a Python virtual environment, with separate syntax shown for Linux/macOS and for Windows.
+
+Meaning of the command
+venv is the folder where the virtual environment was created (using something like python -m venv venv).
+
+bin/activate (on Linux/macOS) or Scripts\activate (on Windows) is a script that adjusts your shell so that:
+
+The virtual environment’s Python and pip are used instead of the system-wide ones.
+
+Your prompt usually changes to show the environment name, for example (venv).
+
+How to use it
+On Linux/macOS, run this from the directory that contains the venv folder:
+
+bash
+source venv/bin/activate
+On Windows Command Prompt or PowerShell, you typically run:
+
+text
+venv\Scripts\activate
+(Sometimes written with .\venv\Scripts\activate from PowerShell.)
+
+After that, any python or pip command will operate inside that virtual environment until you run deactivate.
+----------------------------------------------------------------------------------------------------------------
+ Step 2: Install Required Libraries
+pip install langchain openai faiss-cpu streamlit tiktoken PyPDF2 python-dotenv
+
+
+🔹 Step 3: Get Your OpenAI API Key
+Go to https://platform.openai.com/account/api-keys
+
+Create a new key
+
+Save it in a .env file:
+
+
+OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxx
+
+
